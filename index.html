@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS DevOps Engineer Roadmap 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1525;
+  --bg3: #161d30;
+  --bg4: #1c2540;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8892a4;
+  --text3: #5a6478;
+  --orange: #f97316;
+  --orange-dim: rgba(249,115,22,0.12);
+  --orange-border: rgba(249,115,22,0.3);
+  --teal: #14b8a6;
+  --teal-dim: rgba(20,184,166,0.1);
+  --teal-border: rgba(20,184,166,0.3);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.1);
+  --blue-border: rgba(59,130,246,0.3);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.1);
+  --purple-border: rgba(167,139,250,0.3);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251,191,36,0.1);
+  --red: #f87171;
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.1);
+  --green-border: rgba(74,222,128,0.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,14,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 58px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 16px;
+  color: var(--orange);
+  letter-spacing: -0.5px;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  font-size: 12px; font-weight: 400; color: var(--text2);
+  text-decoration: none; padding: 5px 12px;
+  border-radius: 6px; transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+.nav-links a.active { color: var(--orange); background: var(--orange-dim); }
+
+/* HERO */
+.hero {
+  padding: 120px 2rem 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(249,115,22,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--orange);
+  background: var(--orange-dim); border: 1px solid var(--orange-border);
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 24px;
+}
+.hero-tag::before { content: '▶'; font-size: 8px; }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--orange); }
+.hero-sub {
+  font-size: 16px; color: var(--text2); font-weight: 300;
+  max-width: 520px; margin: 0 auto 40px;
+}
+.stats-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin-bottom: 48px;
+}
+.stat-chip {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--bg3); border: 1px solid var(--border2);
+  padding: 16px 24px; border-radius: 12px; min-width: 110px;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800; color: #fff;
+}
+.stat-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.hero-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--text3);
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 10px 20px; border-radius: 8px; display: inline-block;
+}
+.hero-note span { color: var(--teal); }
+
+/* MAIN LAYOUT */
+main { max-width: 1100px; margin: 0 auto; padding: 0 2rem 80px; }
+
+/* SECTION */
+.section { margin-bottom: 80px; scroll-margin-top: 80px; }
+.sec-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+}
+.sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--orange);
+  background: var(--orange-dim); border: 1px solid var(--orange-border);
+  padding: 3px 10px; border-radius: 10px;
+}
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 700; color: #fff;
+  letter-spacing: -0.5px;
+}
+
+/* TIMELINE */
+.timeline { display: grid; gap: 16px; }
+.month-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.month-card:hover { border-color: var(--border2); }
+.month-top {
+  display: flex; align-items: center; gap: 0;
+  cursor: pointer;
+  padding: 20px 24px;
+}
+.month-stripe {
+  width: 4px; height: 48px; border-radius: 2px;
+  margin-right: 16px; flex-shrink: 0;
+}
+.month-info { flex: 1; }
+.month-name-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.month-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px; font-weight: 700; color: #fff;
+}
+.month-badge {
+  font-size: 11px; padding: 2px 10px; border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.month-theme { font-size: 13px; color: var(--text2); }
+.month-meta { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.month-hrs {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  text-align: right;
+}
+.month-hrs span { display: block; font-size: 10px; font-weight: 400; color: var(--text3); font-family: 'Lato', sans-serif; }
+.expand-icon { color: var(--text3); font-size: 18px; margin-left: 12px; transition: transform 0.25s; }
+.month-card.open .expand-icon { transform: rotate(180deg); }
+.month-body { display: none; padding: 0 24px 24px; }
+.month-card.open .month-body { display: block; }
+.month-body-inner {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 700px) { .month-body-inner { grid-template-columns: 1fr; } }
+.body-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.topic-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--text2); padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.topic-item:last-child { border-bottom: none; }
+.topic-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.lab-item, .proj-item {
+  font-size: 12px; color: var(--text2); padding: 5px 8px;
+  background: var(--bg3); border-radius: 6px; margin-bottom: 6px;
+  border: 1px solid var(--border);
+}
+.milestone-bar {
+  margin-top: 14px; padding: 10px 14px;
+  background: var(--teal-dim); border: 1px solid var(--teal-border);
+  border-radius: 8px; font-size: 12px; color: var(--teal);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* TECH CATEGORIES */
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+.tech-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px;
+}
+.cat-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  padding: 3px 10px; border-radius: 10px;
+  display: inline-block; margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.tech-card h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 11px; padding: 3px 10px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  border-radius: 20px; color: var(--text2);
+}
+
+/* PROGRESS TRACKER */
+.tracker-table { width: 100%; border-collapse: collapse; }
+.tracker-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text3); padding: 10px 14px; text-align: left;
+  border-bottom: 1px solid var(--border2);
+  background: var(--bg3);
+}
+.tracker-table td {
+  padding: 14px; border-bottom: 1px solid var(--border);
+  vertical-align: middle; font-size: 13px; color: var(--text2);
+}
+.tracker-table tr:last-child td { border-bottom: none; }
+.tracker-table tr:hover td { background: var(--bg3); }
+.td-month { font-weight: 700; color: #fff; font-size: 14px; }
+.pbar-wrap { margin-top: 6px; }
+.pbar { height: 4px; background: var(--bg4); border-radius: 2px; }
+.pbar-fill { height: 100%; border-radius: 2px; background: var(--teal); }
+.status { font-size: 11px; padding: 3px 10px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; display: inline-block; }
+.s-active { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+.s-planned { background: var(--bg4); color: var(--text3); border: 1px solid var(--border); }
+.s-done { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.s-behind { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+/* PROJECTS */
+.proj-grid { display: grid; gap: 14px; }
+.project-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px;
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 16px; align-items: start;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.project-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.proj-num {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 28px;
+  color: var(--border2); line-height: 1; padding-top: 2px;
+}
+.proj-info h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.proj-desc { font-size: 13px; color: var(--text2); line-height: 1.55; margin-bottom: 10px; }
+.stack-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sc { font-size: 10px; padding: 2px 8px; border-radius: 10px; border: 1px solid; }
+.diff-label { font-size: 11px; padding: 4px 12px; border-radius: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+.d-beginner { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.d-intermediate { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+.d-advanced { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+.d-enterprise { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple-border); }
+
+/* CERTIFICATIONS */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+.cert-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px;
+  position: relative; overflow: hidden;
+}
+.cert-glow {
+  position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px; border-radius: 50%;
+  opacity: 0.07;
+}
+.cert-level {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.cert-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.cert-code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); margin-bottom: 10px; }
+.cert-when { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+.cert-desc { font-size: 12px; color: var(--text3); line-height: 1.55; }
+.cert-priority {
+  display: inline-block; font-size: 10px; padding: 2px 8px;
+  border-radius: 8px; margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* INTERVIEW */
+.interview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 14px; }
+.interview-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.ic-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ic-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.ic-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; }
+.q-item {
+  font-size: 12px; color: var(--text2); padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.q-item:last-child { border-bottom: none; }
+.q-arrow { color: var(--orange); flex-shrink: 0; margin-top: 1px; }
+
+/* SKILLS HOT/FADE */
+.skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .skills-cols { grid-template-columns: 1fr; } }
+.skills-panel {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px;
+}
+.sp-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.skill-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--text2);
+}
+.skill-row:last-child { border-bottom: none; }
+.skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* CHECKLIST */
+.checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 10px; }
+.cl-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  cursor: pointer; transition: all 0.15s;
+  user-select: none;
+}
+.cl-item:hover { border-color: var(--border2); }
+.cl-item.done { background: var(--green-dim); border-color: var(--green-border); }
+.cl-box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 1.5px solid var(--border2); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px; transition: all 0.15s;
+}
+.cl-item.done .cl-box { background: var(--green); border-color: var(--green); }
+.cl-checkmark { display: none; color: #000; font-size: 13px; font-weight: 700; }
+.cl-item.done .cl-checkmark { display: block; }
+.cl-text { font-size: 13px; color: var(--text2); line-height: 1.45; }
+.cl-item.done .cl-text { color: var(--green); }
+.readiness-meter {
+  margin-top: 24px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  display: flex; align-items: center; gap: 20px;
+}
+.rm-bar-wrap { flex: 1; }
+.rm-label { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.rm-bar { height: 8px; background: var(--bg4); border-radius: 4px; }
+.rm-fill { height: 100%; border-radius: 4px; background: var(--teal); transition: width 0.4s ease; }
+.rm-score { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+.rm-pct { font-size: 12px; color: var(--text3); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 40px 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text3);
+}
+footer strong { color: var(--orange); }
+
+/* PRINT BUTTON */
+.print-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 99;
+  background: var(--orange); color: #fff;
+  border: none; padding: 10px 18px; border-radius: 24px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.4);
+  font-family: 'Syne', sans-serif;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.print-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(249,115,22,0.5); }
+
+@media print {
+  nav, .print-btn { display: none !important; }
+  .month-body { display: block !important; }
+  body { background: #fff; color: #111; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .hero { padding: 90px 1rem 60px; }
+  main { padding: 0 1rem 60px; }
+  .project-card { grid-template-columns: auto 1fr; }
+  .project-card .diff-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">⚡ DevOps 2026</div>
+  <div class="nav-links">
+    <a href="#roadmap" >Roadmap</a>
+    <a href="#technologies" >Technologies</a>
+    <a href="#tracker" >Tracker</a>
+    <a href="#projects" >Projects</a>
+    <a href="#certifications" >Certifications</a>
+    <a href="#interview" >Interviews</a>
+    <a href="#readiness" >Readiness</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">AWS DevOps Engineer · June → December 2026</div>
+  <h1>Your Road to<br><span>AWS DevOps</span></h1>
+  <p class="hero-sub">A complete month-by-month learning system, project portfolio, and interview roadmap to land your first AWS DevOps role.</p>
+  <div class="stats-row">
+    <div class="stat-chip">
+      <div class="stat-num">7</div>
+      <div class="stat-lbl">Months</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-num">840</div>
+      <div class="stat-lbl">Max Hours</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-num">27</div>
+      <div class="stat-lbl">Hrs / Week</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-num">4</div>
+      <div class="stat-lbl">Hrs / Day</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-num">10+</div>
+      <div class="stat-lbl">Projects</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">AWS Certs</div>
+    </div>
+  </div>
+  <div class="hero-note">Timeline: <span>Challenging but Realistic</span> · Requires consistent 4 hrs/day commitment</div>
+</div>
+
+<main>
+
+<!-- ── SECTION 1: MONTHLY ROADMAP ────────────────────────── -->
+<section class="section" id="roadmap">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Month-by-Month Roadmap</h2>
+  </div>
+  <div class="timeline">
+
+    <!-- JUNE -->
+    <div class="month-card open" id="mc-1">
+      <div class="month-top" onclick="toggleMonth('mc-1')">
+        <div class="month-stripe" style="background:var(--orange)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">June 2026</span>
+            <span class="month-badge" style="background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-border)">Foundation</span>
+          </div>
+          <div class="month-theme">Linux · Networking · Security · Bash · Git</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--orange)">120<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Linux CLI, file system, permissions, users & groups</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Package managers (apt/yum), cron, systemd, journald</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Networking: OSI, TCP/IP, DNS, HTTP/HTTPS, SSH</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Firewalls, iptables, security groups concepts</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Bash scripting: loops, functions, exit codes, traps</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>Git: branching, merging, rebase, PRs, hooks</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--orange)"></span>GitHub: repos, SSH keys, basic Actions intro</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">🖥️ Spin up Ubuntu EC2, configure SSH key auth</div>
+            <div class="lab-item">📁 File permission challenges (chmod 777 vs 644)</div>
+            <div class="lab-item">🌐 Trace DNS: dig, nslookup, curl verbose</div>
+            <div class="lab-item">🔐 Configure ufw + fail2ban on EC2</div>
+            <div class="lab-item">📜 Write backup.sh with cron scheduling</div>
+            <div class="lab-item">🌿 Git branching game: learngitbranching.js.org</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">🛠️ System health monitor script (CPU/RAM/disk alerts)</div>
+            <div class="proj-item">📦 Automated backup script with S3 upload</div>
+            <div class="proj-item">🔒 Server hardening playbook in bash</div>
+            <div class="proj-item">📂 Git workflow: feature → PR → merge simulation</div>
+            <div class="milestone-bar">🎯 Milestone: Linux proficient, 3 bash scripts on GitHub, DNS/networking confident</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JULY -->
+    <div class="month-card" id="mc-2">
+      <div class="month-top" onclick="toggleMonth('mc-2')">
+        <div class="month-stripe" style="background:var(--blue)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">July 2026</span>
+            <span class="month-badge" style="background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)">Python + Containers</span>
+          </div>
+          <div class="month-theme">Python for DevOps · Docker · Docker Compose</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--blue)">130<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Python: os, sys, subprocess, pathlib modules</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Working with JSON, YAML, CSV, REST APIs</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>boto3: S3, EC2, IAM automation scripts</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Docker: images, containers, Dockerfile, layers</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Multi-stage builds, non-root, slim images</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Docker Compose: multi-service apps, volumes, networks</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--blue)"></span>Docker Hub & AWS ECR: push/pull workflows</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">🐍 Python script: list/start/stop EC2 via boto3</div>
+            <div class="lab-item">📦 Build Flask app → Dockerfile → run locally</div>
+            <div class="lab-item">🏗️ Multi-stage Dockerfile: builder → runtime</div>
+            <div class="lab-item">🌐 Docker Compose: NGINX + App + PostgreSQL</div>
+            <div class="lab-item">🔍 docker inspect, exec, logs debugging</div>
+            <div class="lab-item">☁️ Push image to ECR via AWS CLI</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">🐳 Containerized Flask REST API with health endpoint</div>
+            <div class="proj-item">🎼 Docker Compose: 3-tier dev environment</div>
+            <div class="proj-item">🤖 Python boto3: EC2 inventory report to Slack</div>
+            <div class="milestone-bar">🎯 Milestone: Docker app on DockerHub, Python AWS automation script live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUGUST -->
+    <div class="month-card" id="mc-3">
+      <div class="month-top" onclick="toggleMonth('mc-3')">
+        <div class="month-stripe" style="background:var(--teal)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">August 2026</span>
+            <span class="month-badge" style="background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal-border)">AWS + CI/CD</span>
+          </div>
+          <div class="month-theme">AWS Core Services · GitHub Actions · Jenkins</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--teal)">130<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>IAM: roles, policies, SCPs, least privilege</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>VPC: subnets, route tables, NAT, peering</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>EC2, EBS, ELB (ALB/NLB), Auto Scaling Groups</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>S3, CloudFront, Route53, RDS basics</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>CloudWatch: metrics, logs, alarms, dashboards</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>GitHub Actions: workflows, triggers, secrets</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span>Jenkins: pipelines, Jenkinsfile, agents</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">🏗️ Build a 3-tier VPC from scratch (no wizard)</div>
+            <div class="lab-item">⚖️ ALB + Auto Scaling Group with health checks</div>
+            <div class="lab-item">🔐 IAM: create role, attach policy, test assume-role</div>
+            <div class="lab-item">🚀 GitHub Actions: lint → test → build → push ECR</div>
+            <div class="lab-item">📊 CloudWatch: custom metric + SNS alarm</div>
+            <div class="lab-item">🔧 Jenkins: pipeline job deploying to EC2</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">☁️ Production-grade 3-tier AWS architecture</div>
+            <div class="proj-item">⚡ Complete CI/CD: push-to-deploy on ECR/ECS</div>
+            <div class="proj-item">📈 CloudWatch dashboard for app health</div>
+            <div class="milestone-bar">🎯 Milestone: AWS infra live, CI/CD pipeline shipping code automatically</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPTEMBER -->
+    <div class="month-card" id="mc-4">
+      <div class="month-top" onclick="toggleMonth('mc-4')">
+        <div class="month-stripe" style="background:var(--purple)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">September 2026</span>
+            <span class="month-badge" style="background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border)">IaC</span>
+          </div>
+          <div class="month-theme">Terraform · Ansible · CloudFormation · Serverless</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--purple)">130<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Terraform: HCL, state, modules, workspaces, tfvars</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Terraform remote state: S3 + DynamoDB locking</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Ansible: inventory, playbooks, roles, Vault</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>CloudFormation: stacks, nested stacks, drift detection</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Lambda, DynamoDB, SQS/SNS, Step Functions</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Systems Manager, Secrets Manager, KMS, CloudTrail</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--purple)"></span>Terraform + GitHub Actions pipeline</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">🏗️ Terraform: VPC + EKS module with remote state</div>
+            <div class="lab-item">🤖 Ansible: configure fleet of EC2s idempotently</div>
+            <div class="lab-item">📜 CloudFormation nested stacks (SAM for Lambda)</div>
+            <div class="lab-item">🔑 Rotate secrets via Secrets Manager + Lambda</div>
+            <div class="lab-item">⚡ Serverless: S3 trigger → Lambda → SQS → DynamoDB</div>
+            <div class="lab-item">🔁 Terraform plan/apply in GitHub Actions CI</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">📦 Reusable Terraform modules for VPC, EKS, RDS</div>
+            <div class="proj-item">⚡ Serverless image processing pipeline</div>
+            <div class="proj-item">🔐 Secrets rotation automation</div>
+            <div class="milestone-bar">🎯 Milestone: 100% infra-as-code — zero manual console clicks in production</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCTOBER -->
+    <div class="month-card" id="mc-5">
+      <div class="month-top" onclick="toggleMonth('mc-5')">
+        <div class="month-stripe" style="background:var(--amber)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">October 2026</span>
+            <span class="month-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.3)">Kubernetes</span>
+          </div>
+          <div class="month-theme">Kubernetes · EKS · Helm · ArgoCD · GitOps</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--amber)">120<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>K8s: pods, deployments, services, configmaps, secrets</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>K8s: RBAC, namespaces, resource limits, PodDisruptionBudgets</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>EKS: cluster setup with eksctl + Terraform</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>IRSA: pod-level IAM without static credentials</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>Helm: charts, releases, values, templating, OCI</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>AWS ALB Ingress Controller + cert-manager TLS</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--amber)"></span>ArgoCD: app of apps, sync policies, GitOps flow</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">☸️ EKS cluster via Terraform (not eksctl wizard)</div>
+            <div class="lab-item">🔐 IRSA: app in pod reads S3 without static keys</div>
+            <div class="lab-item">📦 Write Helm chart for your Docker app</div>
+            <div class="lab-item">🌐 ALB Ingress with custom domain + ACM cert</div>
+            <div class="lab-item">🔁 ArgoCD: app auto-syncs from GitHub repo</div>
+            <div class="lab-item">⚡ HPA: auto-scale pods on CPU metric</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">☁️ Production EKS cluster with Terraform + IRSA</div>
+            <div class="proj-item">🎯 ArgoCD GitOps: all apps deployed via git push</div>
+            <div class="proj-item">📦 Publish your own Helm chart to OCI registry</div>
+            <div class="milestone-bar">🎯 Milestone: Production-grade EKS cluster running, full GitOps workflow live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOVEMBER -->
+    <div class="month-card" id="mc-6">
+      <div class="month-top" onclick="toggleMonth('mc-6')">
+        <div class="month-stripe" style="background:var(--red)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">November 2026</span>
+            <span class="month-badge" style="background:rgba(248,113,113,0.1);color:var(--red);border:1px solid rgba(248,113,113,0.3)">Monitoring + Security</span>
+          </div>
+          <div class="month-theme">Prometheus · Grafana · ELK · DevSecOps · AWS Security</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--red)">110<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>Prometheus: metrics, exporters, PromQL queries</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>Grafana: dashboards, datasources, alerting</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>ELK / OpenSearch: log pipeline, Kibana</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>Loki + Promtail: K8s log aggregation</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>DevSecOps: Trivy, SonarQube, OWASP, GitLeaks</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>AWS: GuardDuty, Inspector, WAF, Security Hub</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--red)"></span>Policy as Code: OPA, Checkov, Conftest</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">📊 kube-prometheus-stack on EKS via Helm</div>
+            <div class="lab-item">📈 Grafana: RED method dashboard (Rate/Error/Duration)</div>
+            <div class="lab-item">📜 ELK: ship app logs, build Kibana dashboard</div>
+            <div class="lab-item">🔍 Trivy + Checkov in GitHub Actions pipeline</div>
+            <div class="lab-item">🔐 SonarQube: code quality gate blocks bad PR</div>
+            <div class="lab-item">🚨 AlertManager → SNS → PagerDuty escalation</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">👁️ Full observability: metrics + logs + traces</div>
+            <div class="proj-item">🔒 Secure CI: scan blocks any HIGH vulnerability</div>
+            <div class="proj-item">📋 SLO dashboard: 99.9% availability tracking</div>
+            <div class="milestone-bar">🎯 Milestone: Full observability stack running, security scans enforced in CI/CD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECEMBER -->
+    <div class="month-card" id="mc-7">
+      <div class="month-top" onclick="toggleMonth('mc-7')">
+        <div class="month-stripe" style="background:var(--green)"></div>
+        <div class="month-info">
+          <div class="month-name-row">
+            <span class="month-name">December 2026</span>
+            <span class="month-badge" style="background:var(--green-dim);color:var(--green);border:1px solid var(--green-border)">🏁 Job Ready</span>
+          </div>
+          <div class="month-theme">Advanced DevOps · SRE · DR · Portfolio · Interviews</div>
+        </div>
+        <div class="month-meta">
+          <div class="month-hrs" style="color:var(--green)">100<span>hours</span></div>
+          <div class="expand-icon">▾</div>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-body-inner">
+          <div class="body-col">
+            <h4>Topics</h4>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>Blue-Green & Canary deployments (ArgoCD Rollouts)</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>Disaster Recovery: RTO/RPO, multi-region strategy</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>HA Architecture: multi-AZ, chaos engineering basics</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>SRE basics: SLOs, SLIs, SLAs, error budgets</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>GitLab CI/CD (quick overview)</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>Portfolio: polish 3–5 flagship GitHub projects</div>
+            <div class="topic-item"><span class="topic-dot" style="background:var(--green)"></span>Mock interviews, system design practice</div>
+          </div>
+          <div class="body-col">
+            <h4>Hands-on Labs</h4>
+            <div class="lab-item">🟢🔵 Blue/Green deploy with automated rollback</div>
+            <div class="lab-item">🐦 Canary: 10% → 50% → 100% with Prometheus gate</div>
+            <div class="lab-item">🌍 Multi-region failover with Route53 health checks</div>
+            <div class="lab-item">💥 Chaos test: kill a pod, verify auto-recovery</div>
+            <div class="lab-item">📝 Write DR runbook + test it under 30 min RTO</div>
+            <div class="lab-item">🎤 3 mock interviews with recorded feedback</div>
+          </div>
+          <div class="body-col">
+            <h4>Mini Projects</h4>
+            <div class="proj-item">🚀 Canary deployment with automated metric gates</div>
+            <div class="proj-item">🌍 Multi-region DR with tested failover playbook</div>
+            <div class="proj-item">💼 GitHub portfolio with 5 starred projects</div>
+            <div class="milestone-bar">🎯 FINAL MILESTONE: Job applications open — Portfolio + Certs + Interview-ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 2: TECHNOLOGIES ───────────────────────────── -->
+<section class="section" id="technologies">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Technology Categories</h2>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card" style="border-color:var(--orange-border)">
+      <span class="cat-badge" style="background:rgba(249,115,22,0.15);color:var(--orange);border:1px solid var(--orange-border)">🔴 Mandatory</span>
+      <h4>Must Learn — No Shortcuts</h4>
+      <div class="chips">
+        <span class="chip">Linux</span><span class="chip">Bash Scripting</span><span class="chip">Git</span>
+        <span class="chip">Python</span><span class="chip">Docker</span><span class="chip">Terraform</span>
+        <span class="chip">Kubernetes</span><span class="chip">EKS</span><span class="chip">GitHub Actions</span>
+        <span class="chip">IAM</span><span class="chip">VPC</span><span class="chip">EC2</span>
+        <span class="chip">S3</span><span class="chip">CloudWatch</span><span class="chip">Helm</span>
+        <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ArgoCD</span>
+      </div>
+    </div>
+    <div class="tech-card" style="border-color:var(--blue-border)">
+      <span class="cat-badge" style="background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)">🔵 Recommended</span>
+      <h4>High Value — Learn Thoroughly</h4>
+      <div class="chips">
+        <span class="chip">Jenkins</span><span class="chip">Ansible</span><span class="chip">CloudFormation</span>
+        <span class="chip">ELK Stack</span><span class="chip">Lambda</span><span class="chip">RDS</span>
+        <span class="chip">SQS / SNS</span><span class="chip">Secrets Manager</span><span class="chip">Trivy</span>
+        <span class="chip">Loki</span><span class="chip">GitOps</span><span class="chip">ALB Ingress</span>
+        <span class="chip">IRSA</span><span class="chip">DynamoDB</span><span class="chip">CloudTrail</span>
+      </div>
+    </div>
+    <div class="tech-card" style="border-color:rgba(251,191,36,0.3)">
+      <span class="cat-badge" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.3)">🟡 Good to Have</span>
+      <h4>Bonus Skills — Add When Time Allows</h4>
+      <div class="chips">
+        <span class="chip">GitLab CI</span><span class="chip">Vault (HashiCorp)</span><span class="chip">Checkov</span>
+        <span class="chip">OPA / Conftest</span><span class="chip">SonarQube</span><span class="chip">Istio</span>
+        <span class="chip">Karpenter</span><span class="chip">Datadog</span><span class="chip">KMS</span>
+        <span class="chip">Cost Explorer</span><span class="chip">Organizations</span><span class="chip">Config Rules</span>
+      </div>
+    </div>
+    <div class="tech-card" style="border-color:var(--purple-border)">
+      <span class="cat-badge" style="background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border)">🟣 Advanced / Enterprise</span>
+      <h4>Senior Level — Learn After Hired</h4>
+      <div class="chips">
+        <span class="chip">Service Mesh</span><span class="chip">Chaos Engineering</span><span class="chip">FinOps</span>
+        <span class="chip">Multi-account AWS</span><span class="chip">Control Tower</span><span class="chip">OIDC Federation</span>
+        <span class="chip">Pulumi</span><span class="chip">AWS CDK</span><span class="chip">EKS Anywhere</span>
+        <span class="chip">Platform Engineering</span><span class="chip">Backstage</span><span class="chip">OpenTelemetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: PROGRESS TRACKER ──────────────────────── -->
+<section class="section" id="tracker">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Progress Tracker</h2>
+  </div>
+  <p style="font-size:13px;color:var(--text2);margin-bottom:20px;">
+    Click any <strong style="color:#fff">month name</strong> to open its habit tracker — log daily study hours and your progress auto-calculates.
+  </p>
+
+  <div style="overflow-x:auto;background:var(--bg2);border:1px solid var(--border);border-radius:16px;">
+    <table class="tracker-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Skills Planned</th>
+          <th>Target Hrs</th>
+          <th>Completed Hrs</th>
+          <th>Projects Done</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="trackerBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── SECTION 4: PROJECTS ───────────────────────────────── -->
+<section class="section" id="projects">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Portfolio Project Roadmap</h2>
+  </div>
+  <div class="proj-grid">
+
+    <div class="project-card">
+      <div class="proj-num">01</div>
+      <div class="proj-info">
+        <h4>Automated Server Provisioning System</h4>
+        <div class="proj-desc">Bash scripts + Ansible to provision a fresh EC2 with NGINX, monitoring agent, hardened SSH, and automatic updates. Fully idempotent and tested with Molecule.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Bash</span>
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">Ansible</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">EC2</span>
+          <span class="sc" style="color:var(--text3);border-color:var(--border)">GitHub</span>
+        </div>
+      </div>
+      <span class="diff-label d-beginner">Beginner</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">02</div>
+      <div class="proj-info">
+        <h4>Containerized Microservices App</h4>
+        <div class="proj-desc">Python Flask API + React frontend + PostgreSQL in Docker Compose. Multi-stage Dockerfile, non-root containers, health checks, and pushed to AWS ECR.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">Docker</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Compose</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">Python</span>
+          <span class="sc" style="color:var(--text3);border-color:var(--border)">ECR</span>
+        </div>
+      </div>
+      <span class="diff-label d-beginner">Beginner</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">03</div>
+      <div class="proj-info">
+        <h4>Full CI/CD Pipeline with GitHub Actions</h4>
+        <div class="proj-desc">End-to-end pipeline: lint → unit tests → Docker build → Trivy vulnerability scan → push to ECR → deploy to ECS Fargate on every merge to main. Zero manual steps.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">GitHub Actions</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">ECR</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">ECS Fargate</span>
+          <span class="sc" style="color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)">Trivy</span>
+        </div>
+      </div>
+      <span class="diff-label d-intermediate">Intermediate</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">04</div>
+      <div class="proj-info">
+        <h4>AWS Infrastructure with Terraform Modules</h4>
+        <div class="proj-desc">Reusable Terraform modules for VPC, EKS, RDS, and ALB. Remote state stored in S3+DynamoDB with locking. Deployed across dev/staging/prod using workspaces.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--purple);border-color:var(--purple-border);background:var(--purple-dim)">Terraform</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">S3</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">DynamoDB</span>
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">EKS</span>
+        </div>
+      </div>
+      <span class="diff-label d-intermediate">Intermediate</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">05</div>
+      <div class="proj-info">
+        <h4>Serverless Event-Driven Architecture</h4>
+        <div class="proj-desc">Image processing pipeline: S3 upload → Lambda trigger → SNS fan-out → SQS workers → DynamoDB metadata store. Fully IaC with CloudFormation SAM template.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Lambda</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">SQS/SNS</span>
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">DynamoDB</span>
+          <span class="sc" style="color:var(--text3);border-color:var(--border)">SAM</span>
+        </div>
+      </div>
+      <span class="diff-label d-intermediate">Intermediate</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">06</div>
+      <div class="proj-info">
+        <h4>Production EKS Platform with GitOps</h4>
+        <div class="proj-desc">EKS with Karpenter autoscaling, ArgoCD for GitOps, Helm charts for all services, ALB Ingress with TLS, IRSA for pod-level IAM, Cluster Autoscaler, and cost tagging.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--amber);border-color:rgba(251,191,36,0.3);background:var(--amber-dim)">EKS</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">ArgoCD</span>
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">Helm</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">IRSA</span>
+        </div>
+      </div>
+      <span class="diff-label d-advanced">Advanced</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">07</div>
+      <div class="proj-info">
+        <h4>Full Observability Stack on Kubernetes</h4>
+        <div class="proj-desc">Prometheus + Grafana + Loki on EKS via kube-prometheus-stack Helm chart. Custom RED method dashboards. AlertManager → SNS → PagerDuty. SLO burn-rate alerts.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)">Prometheus</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Grafana</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">Loki</span>
+          <span class="sc" style="color:var(--text3);border-color:var(--border)">PagerDuty</span>
+        </div>
+      </div>
+      <span class="diff-label d-advanced">Advanced</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">08</div>
+      <div class="proj-info">
+        <h4>Zero-Downtime Blue/Green + Canary Platform</h4>
+        <div class="proj-desc">Canary and blue/green deployments on EKS using ArgoCD Rollouts. Prometheus metric analysis gates. Automated rollback on error rate spike. Feature flags via AWS AppConfig.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--purple);border-color:var(--purple-border);background:var(--purple-dim)">ArgoCD Rollouts</span>
+          <span class="sc" style="color:var(--amber);border-color:rgba(251,191,36,0.3);background:var(--amber-dim)">EKS</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">AppConfig</span>
+          <span class="sc" style="color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)">Prometheus</span>
+        </div>
+      </div>
+      <span class="diff-label d-advanced">Advanced</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">09</div>
+      <div class="proj-info">
+        <h4>Enterprise DevSecOps Pipeline</h4>
+        <div class="proj-desc">Full SDLC security: SAST (SonarQube) + SCA (OWASP) + container scan (Trivy) + IaC scan (Checkov) + secrets detection (GitLeaks) + runtime (Falco). Every stage blocks on HIGH severity.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)">SonarQube</span>
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Trivy</span>
+          <span class="sc" style="color:var(--purple);border-color:var(--purple-border);background:var(--purple-dim)">Checkov</span>
+          <span class="sc" style="color:var(--amber);border-color:rgba(251,191,36,0.3);background:var(--amber-dim)">GitLeaks</span>
+          <span class="sc" style="color:var(--text3);border-color:var(--border)">Falco</span>
+        </div>
+      </div>
+      <span class="diff-label d-enterprise">Enterprise</span>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-num">10</div>
+      <div class="proj-info">
+        <h4>Multi-Region Disaster Recovery System</h4>
+        <div class="proj-desc">Active-passive multi-region with Route53 health-based failover, RDS cross-region replica, S3 Cross-Region Replication, Lambda-triggered runbook, and monthly DR tests. RTO &lt; 15 min.</div>
+        <div class="stack-chips">
+          <span class="sc" style="color:var(--orange);border-color:var(--orange-border);background:var(--orange-dim)">Route53</span>
+          <span class="sc" style="color:var(--teal);border-color:var(--teal-border);background:var(--teal-dim)">RDS Cross-Region</span>
+          <span class="sc" style="color:var(--blue);border-color:var(--blue-border);background:var(--blue-dim)">S3 CRR</span>
+          <span class="sc" style="color:var(--purple);border-color:var(--purple-border);background:var(--purple-dim)">Terraform</span>
+        </div>
+      </div>
+      <span class="diff-label d-enterprise">Enterprise</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── SECTION 5: CERTIFICATIONS ────────────────────────── -->
+<section class="section" id="certifications">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Certification Roadmap</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-glow" style="background:var(--blue)"></div>
+      <div class="cert-level" style="color:var(--blue)">★ Foundational · Optional</div>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-code">CLF-C02 · $100</div>
+      <div class="cert-when">📅 June–July 2026 (if needed)</div>
+      <div class="cert-desc">Skip this if you already have any AWS experience. Only useful as a confidence booster for complete beginners. Takes ~2 weeks. A quick win to stay motivated.</div>
+      <span class="cert-priority" style="background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)">Optional</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-glow" style="background:var(--teal)"></div>
+      <div class="cert-level" style="color:var(--teal)">★★ Associate · Essential</div>
+      <div class="cert-name">Solutions Architect Associate</div>
+      <div class="cert-code">SAA-C03 · $150</div>
+      <div class="cert-when">📅 Target: September 2026</div>
+      <div class="cert-desc">The most recognized AWS cert. Validates VPC, IAM, EC2, S3, RDS, CloudFront, Well-Architected Framework. Study ~4–6 weeks. Opens 80% of DevOps job doors. Get this first.</div>
+      <span class="cert-priority" style="background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal-border)">Essential — Do This First</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-glow" style="background:var(--amber)"></div>
+      <div class="cert-level" style="color:var(--amber)">★★ Associate · Strongly Recommended</div>
+      <div class="cert-name">SysOps Administrator</div>
+      <div class="cert-code">SOA-C02 · $150</div>
+      <div class="cert-when">📅 Target: November 2026</div>
+      <div class="cert-desc">Operational focus: monitoring, automation, security, HA. Harder than SAA. Highly relevant for DevOps roles. Study ~4 weeks post-SAA. Required prereq for DevOps Pro.</div>
+      <span class="cert-priority" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.3)">Strongly Recommended</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-glow" style="background:var(--purple)"></div>
+      <div class="cert-level" style="color:var(--purple)">★★★ Professional · Gold Standard</div>
+      <div class="cert-name">DevOps Engineer Professional</div>
+      <div class="cert-code">DOP-C02 · $300</div>
+      <div class="cert-when">📅 Target: Jan–Feb 2027</div>
+      <div class="cert-desc">The gold standard for AWS DevOps. Covers SDLC automation, config management, monitoring, HA, security policies at scale. Requires SAA + SysOps. Career-defining credential.</div>
+      <span class="cert-priority" style="background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border)">Career-Defining — Get Post Dec 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 6: INTERVIEW PREP ────────────────────────── -->
+<section class="section" id="interview">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">Interview Preparation</h2>
+  </div>
+  <div class="interview-grid">
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:var(--orange-dim);color:var(--orange)">🖥️</div>
+        <div class="ic-title">Linux Questions</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain the Linux boot process (BIOS → bootloader → kernel → init)</div>
+      <div class="q-item"><span class="q-arrow">›</span>What are inodes? Difference between soft and hard links?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you troubleshoot a server with 100% CPU?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain systemd units, targets, and service management</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is the difference between kill signals (SIGTERM vs SIGKILL)?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How does iptables work? Explain INPUT/OUTPUT/FORWARD chains</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain cgroups and namespaces (foundation of containers)</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:var(--blue-dim);color:var(--blue)">🐳</div>
+        <div class="ic-title">Docker Questions</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>How do containers differ from virtual machines?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain Docker networking modes: bridge, host, overlay, none</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is a multi-stage Dockerfile and why use it?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you reduce Docker image size to minimum?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you handle secrets — never in ENV or image layers</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain ENTRYPOINT vs CMD — what's the real difference?</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is Docker layer caching and how do you optimize it?</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:var(--amber-dim);color:var(--amber)">☸️</div>
+        <div class="ic-title">Kubernetes Questions</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain K8s control plane: etcd, API server, scheduler, controller manager</div>
+      <div class="q-item"><span class="q-arrow">›</span>What happens step-by-step when you run kubectl apply?</div>
+      <div class="q-item"><span class="q-arrow">›</span>HPA vs VPA vs Cluster Autoscaler — when to use each?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How does RBAC work? Explain Role, ClusterRole, Binding</div>
+      <div class="q-item"><span class="q-arrow">›</span>Difference between readiness and liveness probes?</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is a PodDisruptionBudget and why does it matter in prod?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you debug a pod stuck in CrashLoopBackOff?</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:var(--teal-dim);color:var(--teal)">☁️</div>
+        <div class="ic-title">AWS Questions</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>VPC Peering vs Transit Gateway — when to use which?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How does IAM roles vs resource-based policies work?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain S3 eventual vs strong consistency model</div>
+      <div class="q-item"><span class="q-arrow">›</span>SQS Standard vs FIFO — tradeoffs and use cases</div>
+      <div class="q-item"><span class="q-arrow">›</span>How does Lambda cold start work and how to minimize it?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain Route53 routing policies: weighted, latency, failover</div>
+      <div class="q-item"><span class="q-arrow">›</span>Design a highly available 3-tier app on AWS with RTO &lt; 5 min</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:var(--purple-dim);color:var(--purple)">🏗️</div>
+        <div class="ic-title">Terraform Questions</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain Terraform state — what is it and why does it matter?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How does state locking with DynamoDB prevent corruption?</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is terraform taint / -replace used for?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Modules vs workspaces — when to use each?</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you safely manage secrets in Terraform code?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Explain lifecycle meta-arguments: create_before_destroy, prevent_destroy</div>
+      <div class="q-item"><span class="q-arrow">›</span>What is the difference between count and for_each?</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="ic-header">
+        <div class="ic-icon" style="background:rgba(248,113,113,0.1);color:var(--red)">🔥</div>
+        <div class="ic-title">DevOps Scenarios</div>
+      </div>
+      <div class="q-item"><span class="q-arrow">›</span>Production is down at 3am — walk me through your response</div>
+      <div class="q-item"><span class="q-arrow">›</span>How would you migrate a monolith to microservices on K8s?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Design a zero-downtime deployment strategy for a stateful app</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you prevent secrets leaking in a CI/CD pipeline?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Your terraform plan will destroy a prod database — what do you do?</div>
+      <div class="q-item"><span class="q-arrow">›</span>Design a DR architecture for 99.99% availability requirement</div>
+      <div class="q-item"><span class="q-arrow">›</span>How do you implement GitOps for a team of 20 engineers?</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 7: READINESS ──────────────────────────────── -->
+<section class="section" id="readiness">
+  <div class="sec-header">
+    <span class="sec-num">07</span>
+    <h2 class="sec-title">Job Readiness & 2026 Skills</h2>
+  </div>
+
+  <div class="skills-cols" style="margin-bottom:28px">
+    <div class="skills-panel">
+      <div class="sp-title" style="color:var(--green)">📈 Hot Skills in 2026</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>Platform Engineering (IDPs, Backstage)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>GitOps at scale (ArgoCD, Flux)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>DevSecOps & Supply Chain Security (SBOM)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>FinOps & cloud cost engineering</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>OpenTelemetry (OTEL) observability</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--green)"></span>AI/ML infrastructure & MLOps pipelines</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--teal)"></span>EKS / managed Kubernetes (still growing fast)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--teal)"></span>Terraform CDK / Pulumi (code-first IaC)</div>
+    </div>
+    <div class="skills-panel">
+      <div class="sp-title" style="color:var(--red)">📉 Fading / Less Critical</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Jenkins (being replaced by GitHub Actions)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Chef / Puppet (Ansible has won)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Nagios / Zabbix (Prometheus dominates)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Traditional VM-only provisioning</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Manual deployments / SSH-first operations</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Bare CloudFormation (Terraform preferred)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>Docker Swarm (Kubernetes has won)</div>
+      <div class="skill-row"><span class="skill-dot" style="background:var(--red)"></span>On-premise-only mindset</div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-bottom:16px">
+    <span class="sec-num" style="font-size:13px">✓</span>
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff">Final Job-Readiness Checklist</h3>
+  </div>
+  <p style="font-size:13px;color:var(--text3);margin-bottom:16px">Click each item to mark as complete. Your readiness score updates automatically.</p>
+
+  <div class="checklist-grid" id="checklist">
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Linux CLI proficient — can troubleshoot live production servers</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Bash scripting: 5+ automation scripts on GitHub with README</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Docker: can build optimized, secure production images</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">CI/CD: shipped a pipeline that auto-deploys to AWS on push</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Terraform: wrote reusable modules with S3 remote state</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">AWS: can design and explain 3-tier HA architecture from memory</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">EKS: deployed and managed a production Kubernetes cluster</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Monitoring: Prometheus + Grafana dashboards with real alerts</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Security scans in CI/CD: Trivy, Checkov, GitLeaks enforced</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">GitOps with ArgoCD: at least one live production deployment</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">AWS SAA-C03 certification earned and on LinkedIn</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Portfolio: 3–5 starred projects on GitHub with clear READMEs</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Can confidently answer AWS system design questions</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">LinkedIn updated: projects, certifications, DevOps keywords</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">Completed 3+ mock interviews or peer review sessions</span></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box"><span class="cl-checkmark">✓</span></div><span class="cl-text">DR runbook written, tested, and documented (RTO &lt; 30 min)</span></div>
+  </div>
+
+  <div class="readiness-meter">
+    <div class="rm-bar-wrap">
+      <div class="rm-label">Job Readiness Score: <span id="score-label">0 of 16 complete</span></div>
+      <div class="rm-bar"><div class="rm-fill" id="rm-fill" style="width:0%"></div></div>
+      <div class="rm-pct" id="rm-pct" style="margin-top:6px">Complete checklist items above to track your readiness</div>
+    </div>
+    <div class="rm-score" id="rm-score">0%</div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p>Built for <strong>AWS DevOps Engineer Job Readiness</strong> · June – December 2026</p>
+  <p style="margin-top:6px">Open this file in any browser · Works offline · Bookmark it as your daily reference</p>
+</footer>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+</main>
+
+<footer>
+  <p>Built for <strong>AWS DevOps Engineer Job Readiness</strong> · June – December 2026</p>
+  <p style="margin-top:6px">Open this file in any browser · Works offline · Bookmark it as your daily reference</p>
+</footer>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+<!-- ═══════════════════════════════════════════════
+     HABIT TRACKER MODAL — fixed & enhanced
+     ═══════════════════════════════════════════════ -->
+<div id="habitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+  style="display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:16px;">
+
+  <div id="habitBox" style="
+    background:var(--bg2);border:1px solid var(--border2);
+    border-radius:20px;width:700px;max-width:100%;max-height:92vh;
+    overflow-y:auto;padding:28px 28px 24px;position:relative;
+    box-shadow:0 32px 80px rgba(0,0,0,0.8);
+  ">
+
+    <!-- Header row -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;">
+      <div style="flex:1;min-width:0;">
+        <div id="modalMonthTag" style="
+          font-family:'JetBrains Mono',monospace;font-size:11px;
+          padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:8px;
+        "></div>
+        <h3 id="modalTitle" style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;"></h3>
+        <p id="modalSkills" style="font-size:12px;color:var(--text2);line-height:1.5;"></p>
+      </div>
+      <!-- Close button — always visible, clearly styled -->
+      <button id="modalCloseBtn" onclick="closeModal()" title="Close (Esc)" style="
+        flex-shrink:0;background:var(--bg4);border:1px solid var(--border2);
+        color:var(--text2);width:36px;height:36px;border-radius:10px;
+        font-size:18px;cursor:pointer;display:flex;align-items:center;
+        justify-content:center;transition:all 0.15s;margin-top:2px;
+      " onmouseover="this.style.background='var(--bg3)';this.style.color='#fff'"
+        onmouseout="this.style.background='var(--bg4)';this.style.color='var(--text2)'">✕</button>
+    </div>
+
+    <!-- Summary stats strip -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+        <div id="sumLogged" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;">0</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;">Hrs Logged</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+        <div id="sumTarget" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;">120</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;">Hrs Target</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+        <div id="sumDays" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--teal);">0</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;">Days Active</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+        <div id="sumPct" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--purple);">0%</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;">Progress</div>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div style="margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:6px;">
+        <span>Monthly progress</span>
+        <span id="sumBarLabel">0 / 120 hrs</span>
+      </div>
+      <div style="height:8px;background:var(--bg4);border-radius:4px;overflow:hidden;">
+        <div id="sumBar" style="height:100%;border-radius:4px;background:var(--teal);width:0%;transition:width 0.4s ease;"></div>
+      </div>
+    </div>
+
+    <!-- Day-of-week header labels — ABOVE the calendar -->
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px;">
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">SUN</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">MON</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">TUE</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">WED</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">THU</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">FRI</div>
+      <div style="text-align:center;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;padding:2px 0;">SAT</div>
+    </div>
+
+    <!-- Calendar grid -->
+    <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px;"></div>
+
+    <!-- Instruction hint -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <div style="height:1px;flex:1;background:var(--border);"></div>
+      <span style="font-size:10px;color:var(--text3);white-space:nowrap;font-family:'JetBrains Mono',monospace;">CLICK A DAY TO LOG HOURS</span>
+      <div style="height:1px;flex:1;background:var(--border);"></div>
+    </div>
+
+    <!-- Hour picker — shown after clicking a day -->
+    <div id="hourPicker" style="display:none;background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:18px;margin-bottom:16px;">
+      <!-- Picker header with date + action buttons -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div id="pickerDate" style="font-size:14px;font-weight:700;color:#fff;"></div>
+          <div style="font-size:12px;color:var(--text3);margin-top:3px;">How many hours did you study DevOps today?</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="clearDayBtn" onclick="clearDay()" style="
+            display:none;font-size:11px;padding:5px 12px;cursor:pointer;border-radius:8px;
+            background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.35);color:var(--red);
+            transition:all 0.15s;font-weight:600;
+          " onmouseover="this.style.background='rgba(248,113,113,0.2)'"
+            onmouseout="this.style.background='rgba(248,113,113,0.1)'">✕ Clear</button>
+          <!-- DONE button — closes picker panel -->
+          <button onclick="closePicker()" style="
+            font-size:11px;padding:5px 14px;cursor:pointer;border-radius:8px;
+            background:var(--teal);border:1px solid var(--teal);color:#000;
+            font-weight:700;transition:all 0.15s;
+          " onmouseover="this.style.opacity='0.85'"
+            onmouseout="this.style.opacity='1'">✓ Done</button>
+        </div>
+      </div>
+      <!-- Hour buttons 0–10 -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="hr-btn" onclick="setHours(0)"  data-h="0">0 h<br><span>rest</span></button>
+        <button class="hr-btn" onclick="setHours(1)"  data-h="1">1 h<br><span>light</span></button>
+        <button class="hr-btn" onclick="setHours(2)"  data-h="2">2 h<br><span>focused</span></button>
+        <button class="hr-btn" onclick="setHours(3)"  data-h="3">3 h<br><span>solid</span></button>
+        <button class="hr-btn" onclick="setHours(4)"  data-h="4">4 h<br><span>great</span></button>
+        <button class="hr-btn" onclick="setHours(5)"  data-h="5">5 h<br><span>deep</span></button>
+        <button class="hr-btn" onclick="setHours(6)"  data-h="6">6 h<br><span>intense</span></button>
+        <button class="hr-btn" onclick="setHours(7)"  data-h="7">7 h<br><span>marathon</span></button>
+        <button class="hr-btn" onclick="setHours(8)"  data-h="8">8 h<br><span>full day</span></button>
+        <button class="hr-btn" onclick="setHours(9)"  data-h="9">9 h<br><span>beast</span></button>
+        <button class="hr-btn" onclick="setHours(10)" data-h="10">10 h<br><span>legendary</span></button>
+      </div>
+    </div>
+
+    <!-- Heatmap legend -->
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:11px;color:var(--text3);">Legend:</span>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#0f1625;border:1px solid var(--border);"></div><span style="font-size:10px;color:var(--text3);">0</span></div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#0d3d2a;"></div><span style="font-size:10px;color:var(--text3);">1–2h</span></div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#0e5a38;"></div><span style="font-size:10px;color:var(--text3);">3–4h</span></div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#14805a;"></div><span style="font-size:10px;color:var(--text3);">5–6h</span></div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#16a34a;"></div><span style="font-size:10px;color:var(--text3);">7–8h</span></div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:14px;height:14px;border-radius:3px;background:#4ade80;box-shadow:0 0 5px #4ade80;"></div><span style="font-size:10px;color:var(--text3);">9–10h</span></div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(249,115,22,0.6);"></div><span style="font-size:10px;color:var(--text3);">Today</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── Habit tracker styles ── */
+.hr-btn {
+  background:var(--bg4); border:1px solid var(--border2); color:var(--text2);
+  padding:8px 10px; border-radius:10px; cursor:pointer; font-size:12px;
+  font-weight:600; text-align:center; line-height:1.5; transition:all 0.15s;
+  min-width:54px; font-family:'Lato',sans-serif;
+}
+.hr-btn span { font-size:9px; opacity:.6; display:block; font-weight:400; }
+.hr-btn:hover { border-color:var(--teal); color:var(--teal); background:rgba(20,184,166,0.08); }
+.hr-btn.sel { background:var(--teal); color:#000; border-color:var(--teal); box-shadow:0 0 12px rgba(20,184,166,0.45); }
+.hr-btn[data-h="9"].sel, .hr-btn[data-h="10"].sel { background:#4ade80; border-color:#4ade80; color:#000; box-shadow:0 0 14px rgba(74,222,128,0.55); }
+
+.cal-day {
+  aspect-ratio:1; border-radius:7px; border:1px solid var(--border);
+  cursor:pointer; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px;
+  transition:all 0.12s; position:relative;
+  font-size:12px; font-weight:600; color:var(--text2);
+  user-select:none;
+}
+.cal-day:hover:not(.cal-empty) { transform:scale(1.08); z-index:2; border-color:var(--teal); }
+.cal-day.cal-today  { border-color:var(--orange)!important; box-shadow:0 0 8px rgba(249,115,22,0.5); }
+.cal-day.cal-sel    { border-color:var(--blue)!important;   box-shadow:0 0 8px rgba(59,130,246,0.55); }
+.cal-day.cal-empty  { cursor:default; opacity:0; pointer-events:none; }
+.cal-day.cal-future { opacity:0.4; }
+.cal-day .dhrs      { font-size:9px; font-weight:400; opacity:0.85; line-height:1; }
+</style>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   UNIFIED SCRIPT — all bugs fixed
+   ══════════════════════════════════════════════════════════════ */
+
+// ── Month data ──────────────────────────────────────────────────
+const MONTHS = [
+  {key:'jun',name:'June 2026',     year:2026,month:5, target:120,color:'var(--orange)',
+   skills:'Linux, Networking, Bash, Git, GitHub',        projects:'Bash scripts (3), Git workflow'},
+  {key:'jul',name:'July 2026',     year:2026,month:6, target:130,color:'var(--blue)',
+   skills:'Python DevOps, Docker, Docker Compose',        projects:'Containerized app, Compose stack'},
+  {key:'aug',name:'August 2026',   year:2026,month:7, target:130,color:'var(--teal)',
+   skills:'AWS Core (IAM→CloudFront), GitHub Actions, Jenkins', projects:'CI/CD pipeline, 3-tier VPC'},
+  {key:'sep',name:'September 2026',year:2026,month:8, target:130,color:'var(--purple)',
+   skills:'Terraform, Ansible, CloudFormation, Serverless', projects:'IaC full stack, Serverless pipeline'},
+  {key:'oct',name:'October 2026',  year:2026,month:9, target:120,color:'var(--amber)',
+   skills:'Kubernetes, EKS, Helm, ArgoCD',               projects:'EKS cluster, Helm chart, GitOps'},
+  {key:'nov',name:'November 2026', year:2026,month:10,target:110,color:'var(--red)',
+   skills:'Prometheus, Grafana, ELK, DevSecOps',          projects:'Observability stack, secured CI'},
+  {key:'dec',name:'December 2026', year:2026,month:11,target:100,color:'var(--green)',
+   skills:'Advanced deployments, SRE, Portfolio, Interviews', projects:'Capstone, Portfolio site live'},
+];
+
+const SK_HABIT    = 'devops_habit_v2';
+const SK_CHECK    = 'devops_check_v2';
+
+// ── Storage helpers ─────────────────────────────────────────────
+function loadHabit() { try{return JSON.parse(localStorage.getItem(SK_HABIT))||{};}catch(e){return {};} }
+function saveHabit(d){ try{localStorage.setItem(SK_HABIT,JSON.stringify(d));}catch(e){} }
+function loadCheck() { try{return JSON.parse(localStorage.getItem(SK_CHECK))||[];}catch(e){return [];} }
+function saveCheck(d){ try{localStorage.setItem(SK_CHECK,JSON.stringify(d));}catch(e){} }
+
+// FIX: correct null vs 0 — use hasOwnProperty, not falsy check
+function getDayH(key,dayStr){
+  const d=loadHabit(); return (d[key]&&d[key].hasOwnProperty(dayStr))?d[key][dayStr]:null;
+}
+function setDayH(key,dayStr,h){
+  const d=loadHabit(); if(!d[key])d[key]={}; d[key][dayStr]=h; saveHabit(d);
+}
+function clearDayH(key,dayStr){
+  const d=loadHabit(); if(d[key])delete d[key][dayStr]; saveHabit(d);
+}
+function monthTotal(key){
+  const d=loadHabit(); return Object.values(d[key]||{}).reduce((a,b)=>a+b,0);
+}
+function activeDays(key){
+  const d=loadHabit(); return Object.values(d[key]||{}).filter(v=>v>0).length;
+}
+
+// ── Status logic ────────────────────────────────────────────────
+function monthStatus(m){
+  const tot=monthTotal(m.key), pct=tot/m.target;
+  const now=new Date();
+  const isCurrent=now.getFullYear()===m.year&&now.getMonth()===m.month;
+  const isPast=now>new Date(m.year,m.month+1,0);
+  const isFuture=now<new Date(m.year,m.month,1);
+  if(isFuture) return{label:'Planned',   cls:'s-planned'};
+  if(isCurrent){
+    if(pct>=1)  return{label:'Completed ✓',cls:'s-done'};
+    return{label:'In Progress',cls:'s-active'};
+  }
+  if(isPast){
+    if(pct>=0.9) return{label:'Completed ✓',cls:'s-done'};
+    if(pct>=0.5) return{label:'Partial',    cls:'s-active'};
+    return{label:'Behind',cls:'s-behind'};
+  }
+  return{label:'Planned',cls:'s-planned'};
+}
+
+// ── Render tracker table ────────────────────────────────────────
+function renderTable(){
+  const tbody=document.getElementById('trackerBody');
+  if(!tbody)return;
+  let totalLogged=0, rows='';
+  MONTHS.forEach(m=>{
+    const logged=monthTotal(m.key); totalLogged+=logged;
+    const pct=Math.min(100,Math.round((logged/m.target)*100));
+    const st=monthStatus(m);
+    rows+=`<tr>
+      <td>
+        <button onclick="openModal('${m.key}')" style="
+          background:none;border:none;cursor:pointer;text-align:left;padding:0;
+          font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#fff;
+          text-decoration:underline;text-underline-offset:3px;text-decoration-color:${m.color};
+        ">${m.name}</button>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px;font-family:'JetBrains Mono',monospace;">
+          📅 click to log hours
+        </div>
+      </td>
+      <td style="font-size:13px;color:var(--text2);">${m.skills}</td>
+      <td><strong style="color:${m.color};font-size:14px;">${m.target} hrs</strong></td>
+      <td id="cell-${m.key}">
+        <div style="font-size:15px;font-weight:700;color:${logged>0?'#fff':'var(--text3)'};">${logged} hrs</div>
+        <div style="font-size:10px;color:var(--text3);margin:2px 0 4px;">${pct}% of target</div>
+        <div class="pbar-wrap"><div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${m.color};transition:width 0.4s;"></div></div></div>
+      </td>
+      <td style="font-size:13px;color:var(--text2);">${m.projects}</td>
+      <td><span class="status ${st.cls}">${st.label}</span></td>
+    </tr>`;
+  });
+  rows+=`<tr style="background:var(--bg3);">
+    <td class="td-month" style="color:var(--orange);">TOTAL</td>
+    <td style="color:var(--text3);font-size:12px;">All 7 Pillars</td>
+    <td><strong style="color:var(--orange);font-size:16px;">740–840 hrs</strong></td>
+    <td><strong style="color:${totalLogged>0?'#fff':'var(--text3)'};font-size:15px;">${totalLogged} hrs</strong></td>
+    <td style="color:var(--text3);">10+ projects planned</td>
+    <td><span class="status s-active">In Progress</span></td>
+  </tr>`;
+  tbody.innerHTML=rows;
+}
+
+// ── Modal state ─────────────────────────────────────────────────
+let _key=null, _selDay=null, _m=null;
+
+function openModal(key){
+  _key=key; _selDay=null;
+  _m=MONTHS.find(x=>x.key===key);
+  // Header
+  const tag=document.getElementById('modalMonthTag');
+  tag.textContent='📅 '+_m.name;
+  tag.style.background=_m.color.replace('var(','').replace(')','')
+    ? 'rgba(249,115,22,0.12)' : 'rgba(249,115,22,0.12)';
+  tag.style.color=_m.color;
+  tag.style.border='1px solid '+_m.color.replace(')','-border)');
+  document.getElementById('modalTitle').textContent=_m.name+' — Habit Tracker';
+  document.getElementById('modalSkills').textContent='📚 '+_m.skills;
+  document.getElementById('sumTarget').textContent=_m.target;
+  document.getElementById('sumTarget').style.color=_m.color;
+  // Reset picker
+  document.getElementById('hourPicker').style.display='none';
+  _selDay=null;
+  // Build calendar & summary
+  buildCalendar();
+  refreshSummary();
+  // Show modal
+  document.getElementById('habitModal').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('habitModal').style.display='none';
+  document.body.style.overflow='';
+  renderTable();            // refresh table with new data
+  _key=null; _selDay=null; _m=null;
+}
+
+// FIX: close picker without closing whole modal
+function closePicker(){
+  document.getElementById('hourPicker').style.display='none';
+  if(_selDay){
+    const cell=document.getElementById('day-'+_selDay);
+    if(cell) cell.classList.remove('cal-sel');
+  }
+  _selDay=null;
+}
+
+// Backdrop click closes modal
+document.getElementById('habitModal').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+// ESC key closes modal or picker
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const modal=document.getElementById('habitModal');
+    if(modal.style.display==='flex'){
+      const picker=document.getElementById('hourPicker');
+      if(picker.style.display!=='none') closePicker();
+      else closeModal();
+    }
+  }
+});
+
+// ── Heatmap color ───────────────────────────────────────────────
+function heatCol(h){
+  if(h===null) return{bg:'#0c1322',bd:'var(--border)',tx:'var(--text3)'};
+  if(h===0)    return{bg:'#0c1322',bd:'#1a2840',    tx:'var(--text3)'};
+  if(h<=2)     return{bg:'#0d3d2a',bd:'#0e5a38',    tx:'#4ade80'};
+  if(h<=4)     return{bg:'#0e5a38',bd:'#14805a',    tx:'#86efac'};
+  if(h<=6)     return{bg:'#14805a',bd:'#22c55e',    tx:'#bbf7d0'};
+  if(h<=8)     return{bg:'#16a34a',bd:'#4ade80',    tx:'#dcfce7'};
+  return{bg:'#22c55e',bd:'#86efac',tx:'#000'};
+}
+
+// ── Build calendar ──────────────────────────────────────────────
+function buildCalendar(){
+  const grid=document.getElementById('calendarGrid');
+  grid.innerHTML='';
+  const now=new Date();
+  const firstDow=new Date(_m.year,_m.month,1).getDay();
+  const daysInMonth=new Date(_m.year,_m.month+1,0).getDate();
+
+  // Leading blanks
+  for(let i=0;i<firstDow;i++){
+    const b=document.createElement('div');
+    b.className='cal-day cal-empty'; grid.appendChild(b);
+  }
+
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${_m.year}-${String(_m.month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const h=getDayH(_key,ds);
+    const c=heatCol(h);
+    const isToday=now.getFullYear()===_m.year&&now.getMonth()===_m.month&&now.getDate()===d;
+    const isFuture=new Date(_m.year,_m.month,d)>now;
+
+    const el=document.createElement('div');
+    el.className='cal-day'+(isToday?' cal-today':'')+(isFuture?' cal-future':'');
+    el.id='day-'+ds;
+    el.style.cssText=`background:${c.bg};border-color:${isToday?'var(--orange)':c.bd};color:${c.tx};`;
+    el.innerHTML=`<span>${d}</span>${h!==null?`<span class="dhrs">${h}h</span>`:''}`;
+    el.title=ds+(h!==null?` · ${h}h logged`:' · click to log');
+    el.onclick=()=>selectDay(ds,d);
+    grid.appendChild(el);
+  }
+}
+
+// ── Select a day ────────────────────────────────────────────────
+function selectDay(ds,d){
+  // Deselect previous
+  if(_selDay && _selDay!==ds){
+    const prev=document.getElementById('day-'+_selDay);
+    if(prev) prev.classList.remove('cal-sel');
+  }
+  _selDay=ds;
+  const cell=document.getElementById('day-'+ds);
+  if(cell) cell.classList.add('cal-sel');
+
+  // Populate picker
+  const weekNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dt=new Date(_m.year,_m.month,d);
+  document.getElementById('pickerDate').textContent=
+    weekNames[dt.getDay()]+', '+_m.name.split(' ')[0]+' '+d+', '+_m.year;
+
+  const cur=getDayH(_key,ds);
+  document.querySelectorAll('.hr-btn').forEach(btn=>{
+    // FIX: compare strictly, handle h===0 correctly
+    btn.classList.toggle('sel', cur!==null && parseInt(btn.dataset.h)===cur);
+  });
+  document.getElementById('clearDayBtn').style.display=cur!==null?'block':'none';
+
+  const picker=document.getElementById('hourPicker');
+  picker.style.display='block';
+  setTimeout(()=>picker.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+}
+
+// ── Set hours for selected day ───────────────────────────────────
+function setHours(h){
+  if(!_selDay||!_key) return;
+  setDayH(_key,_selDay,h);
+  const c=heatCol(h);
+  const cell=document.getElementById('day-'+_selDay);
+  if(cell){
+    cell.style.background=c.bg;
+    cell.style.borderColor=cell.classList.contains('cal-today')?'var(--orange)':c.bd;
+    cell.style.color=c.tx;
+    const parts=_selDay.split('-');
+    cell.innerHTML=`<span>${parseInt(parts[2])}</span><span class="dhrs">${h}h</span>`;
+  }
+  document.querySelectorAll('.hr-btn').forEach(btn=>{
+    btn.classList.toggle('sel', parseInt(btn.dataset.h)===h);
+  });
+  document.getElementById('clearDayBtn').style.display='block';
+  refreshSummary();
+}
+
+// ── Clear a day ──────────────────────────────────────────────────
+function clearDay(){
+  if(!_selDay||!_key) return;
+  clearDayH(_key,_selDay);
+  const c=heatCol(null);
+  const cell=document.getElementById('day-'+_selDay);
+  if(cell){
+    cell.style.background=c.bg;
+    cell.style.borderColor=cell.classList.contains('cal-today')?'var(--orange)':c.bd;
+    cell.style.color=c.tx;
+    cell.innerHTML=`<span>${parseInt(_selDay.split('-')[2])}</span>`;
+  }
+  document.querySelectorAll('.hr-btn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('clearDayBtn').style.display='none';
+  refreshSummary();
+}
+
+// ── Refresh summary strip ────────────────────────────────────────
+function refreshSummary(){
+  const logged=monthTotal(_key), days=activeDays(_key);
+  const pct=Math.min(100,Math.round((logged/_m.target)*100));
+  document.getElementById('sumLogged').textContent=logged;
+  document.getElementById('sumDays').textContent=days;
+  document.getElementById('sumPct').textContent=pct+'%';
+  document.getElementById('sumPct').style.color=
+    pct>=100?'#4ade80':pct>=70?'var(--teal)':pct>=40?'var(--blue)':'var(--purple)';
+  document.getElementById('sumBarLabel').textContent=logged+' / '+_m.target+' hrs';
+  const bar=document.getElementById('sumBar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct>=100?'#4ade80':pct>=70?'var(--teal)':pct>=40?'var(--blue)':'var(--purple)';
+}
+
+// ── Month accordion ──────────────────────────────────────────────
+function toggleMonth(id){
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ── Nav active state (scroll-based only, no flicker) ─────────────
+function setActiveNav(href){
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')===href);
+  });
+}
+const _obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) setActiveNav('#'+e.target.id);
+  });
+},{threshold:0.25,rootMargin:'-58px 0px 0px 0px'});
+document.querySelectorAll('section[id]').forEach(s=>_obs.observe(s));
+
+// ── Checklist with localStorage persistence ───────────────────────
+function initChecklist(){
+  const saved=loadCheck();
+  document.querySelectorAll('.cl-item').forEach((el,i)=>{
+    if(saved.includes(i)){
+      el.classList.add('done');
+      el.querySelector('.cl-checkmark').style.display='block';
+    }
+  });
+  updateScore();
+}
+function toggleCheck(el){
+  el.classList.toggle('done');
+  const ck=el.querySelector('.cl-checkmark');
+  ck.style.display=el.classList.contains('done')?'block':'none';
+  // Persist
+  const state=[];
+  document.querySelectorAll('.cl-item').forEach((item,i)=>{
+    if(item.classList.contains('done')) state.push(i);
+  });
+  saveCheck(state);
+  updateScore();
+}
+function updateScore(){
+  const total=document.querySelectorAll('.cl-item').length;
+  const done=document.querySelectorAll('.cl-item.done').length;
+  const pct=Math.round((done/total)*100);
+  const fill=document.getElementById('rm-fill');
+  if(fill){
+    fill.style.width=pct+'%';
+    fill.style.background=pct>=100?'#4ade80':pct>=75?'var(--teal)':pct>=50?'#fbbf24':'var(--teal)';
+  }
+  const sc=document.getElementById('rm-score');
+  if(sc) sc.textContent=pct+'%';
+  const sl=document.getElementById('score-label');
+  if(sl) sl.textContent=done+' of '+total+' complete';
+  const msgs=['Complete checklist items above to track your readiness',
+    'Great start — keep going!','Good momentum — halfway there!',
+    'Strong progress — nearly job-ready!','🎉 You are AWS DevOps Engineer job-ready!'];
+  const mp=document.getElementById('rm-pct');
+  if(mp) mp.textContent=msgs[Math.min(Math.floor(done/4),4)];
+}
+
+// ── Init ─────────────────────────────────────────────────────────
+renderTable();
+initChecklist();
+</script>
+</body>
+</html>
